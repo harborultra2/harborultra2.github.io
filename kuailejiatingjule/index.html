@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快乐家庭俱乐部_家庭亲子活动社区_幸福家庭成长指南</title>
+<meta name="description" content="快乐家庭俱乐部是面向家庭的亲子活动与成长社区，提供亲子活动策划、家庭沟通课程、周末亲子研学、家庭阅读计划与会员服务，陪伴每个家庭收获快乐与成长。">
+<meta name="keywords" content="快乐家庭俱乐部,亲子活动,家庭成长,周末亲子游,家庭教育">
+<meta property="og:title" content="快乐家庭俱乐部 - 家庭亲子活动社区">
+<meta property="og:description" content="亲子活动策划、家庭成长课堂、周末亲子研学、家庭阅读计划，一站式家庭幸福成长服务。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f7a6d;
+  --brand-dark:#12564c;
+  --brand-light:#3fa596;
+  --accent:#f2a03d;
+  --accent-dark:#d7821f;
+  --ink:#1d2b2a;
+  --ink-soft:#4a5b59;
+  --line:#d8e4e2;
+  --bg:#f4faf9;
+  --bg-alt:#e9f4f2;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(18,86,76,.10);
+  --shadow-hover:0 18px 44px rgba(18,86,76,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.9rem + .3vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.45rem,1.1rem + 1.4vw,2.1rem)}
+h3{font-size:clamp(1.1rem,.95rem + .6vw,1.35rem)}
+p{margin:0 0 1em}
+ul{padding-left:1.15em}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.08rem;color:var(--brand-dark);letter-spacing:.5px}
+.logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand-light),var(--brand-dark));display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;flex:0 0 auto}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  border-radius:12px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-links{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-links a{
+  display:block;padding:.45rem .8rem;border-radius:10px;color:var(--ink-soft);font-size:.95rem;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--bg-alt);color:var(--brand-dark);text-decoration:none;outline:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(2.5rem,1rem + 6vw,5rem) 0 clamp(2rem,1rem + 4vw,3.5rem);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;
+  background:radial-gradient(60% 60% at 20% 10%,rgba(63,165,150,.20),transparent 70%),
+             radial-gradient(50% 50% at 85% 20%,rgba(242,160,61,.18),transparent 70%);
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{display:inline-block;background:var(--bg-alt);color:var(--brand-dark);font-size:.85rem;font-weight:700;padding:.3em 1em;border-radius:999px;margin-bottom:1rem;border:1px solid var(--line)}
+.hero h1{font-size:clamp(1.85rem,1.2rem + 3.2vw,3rem);letter-spacing:-.5px;margin-bottom:.6em}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+.hero-lead{color:var(--ink-soft);font-size:clamp(1rem,.95rem + .3vw,1.12rem);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.7rem 1.5rem;
+  font-weight:700;font-size:.98rem;cursor:pointer;border:2px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,122,109,.28)}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,122,109,.34)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero-figure{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;text-align:center}
+.stat strong{display:block;font-size:clamp(1.2rem,1rem + 1vw,1.6rem);color:var(--brand-dark)}
+.stat span{font-size:.82rem;color:var(--ink-soft)}
+/* ---------- sections ---------- */
+.section{padding:clamp(2.5rem,1rem + 5vw,4.5rem) 0}
+.section-alt{background:var(--bg-alt)}
+.section-head{max-width:44em;margin-bottom:clamp(1.5rem,1rem + 2vw,2.5rem)}
+.section-head p{color:var(--ink-soft);margin-bottom:0}
+.grid{display:grid;gap:clamp(1rem,2vw,1.6rem)}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:var(--brand-light)}
+.card:hover img{transform:scale(1.05)}
+.card-media{aspect-ratio:16/10;overflow:hidden;background:var(--bg-alt)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--brand-dark);background:var(--bg-alt);border-radius:999px;padding:.2em .8em;align-self:flex-start}
+.card h3{margin-bottom:.1em;font-size:1.08rem}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:.4em}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.86rem;color:var(--ink-soft)}
+.link-btn{
+  background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);
+  padding:.25em .85em;font-size:.84rem;cursor:pointer;transition:all .18s;font-family:inherit;
+}
+.link-btn:hover{border-color:var(--brand-light);color:var(--brand-dark);background:var(--bg-alt)}
+.link-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.like-btn.liked{background:#ffe9e6;border-color:#e9877a;color:#c2483a}
+.save-btn.saved{background:#e6f4f1;border-color:var(--brand-light);color:var(--brand-dark)}
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;font-size:.9rem;
+  color:var(--ink-soft);cursor:pointer;transition:all .18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search-box{flex:1 1 220px;min-width:180px;position:relative}
+.search-box input{
+  width:100%;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-family:inherit;font-size:.95rem;color:var(--ink);
+}
+.search-box input:focus{outline:3px solid rgba(63,165,150,.5);outline-offset:1px;border-color:var(--brand-light)}
+.empty-note{color:var(--ink-soft);font-size:.95rem;padding:1rem 0;display:none}
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.split img{border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);width:100%;aspect-ratio:4/3;object-fit:cover}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.9em;margin-bottom:.6em;color:var(--ink-soft)}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:.05em;width:1.35em;height:1.35em;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:.78rem;display:grid;place-items:center;font-weight:800;
+}
+/* timeline */
+.timeline{position:relative;padding-left:2rem;margin-top:1rem}
+.timeline::before{content:"";position:absolute;left:.5rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--brand-light),var(--accent))}
+.timeline-item{position:relative;padding-bottom:1.5rem}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.62rem;top:.45rem;width:.85rem;height:.85rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline-item h3{margin-bottom:.25em;font-size:1.05rem}
+.timeline-item span{font-size:.82rem;color:var(--brand-dark);font-weight:700;letter-spacing:.05em}
+.timeline-item p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0}
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-q .icon{transition:transform .25s;color:var(--brand);font-size:1.2rem;line-height:1}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-a p{color:var(--ink-soft);font-size:.95rem;padding-bottom:1rem;margin:0}
+/* quote / numbers */
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.quote-card{background:#fff;border-left:5px solid var(--accent);border-radius:12px;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.quote-card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:.6em;font-style:italic}
+.quote-card cite{font-style:normal;font-size:.85rem;color:var(--brand-dark);font-weight:700}
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:26px;padding:clamp(1.8rem,1rem + 4vw,3.2rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff;margin-bottom:.4em}
+.cta p{color:rgba(255,255,255,.88);margin-bottom:1.2rem}
+.cta .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.cta .btn-primary:hover{background:#f0f9f7;color:var(--brand-dark)}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.cta .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.cta-form{display:flex;flex-direction:column;gap:.7rem}
+.cta-form input{
+  padding:.75rem 1rem;border-radius:12px;border:0;font-family:inherit;font-size:.95rem;color:var(--ink);
+}
+.cta-form input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.form-msg{font-size:.86rem;color:#ffe6b8;min-height:1.2em}
+/* footer */
+.site-footer{background:var(--brand-dark);color:rgba(255,255,255,.82);padding:clamp(2rem,1rem + 3vw,3rem) 0 1.5rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8em}
+.site-footer a{color:rgba(255,255,255,.82);font-size:.92rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.5rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem}
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:120;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(31,122,109,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.to-top:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(18,42,39,.55);display:grid;place-items:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:130;
+}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:20px;max-width:440px;width:100%;padding:1.6rem;box-shadow:0 30px 70px rgba(0,0,0,.3);
+  transform:translateY(14px);transition:transform .25s;
+}
+.modal-backdrop.show .modal{transform:translateY(0)}
+.modal h3{margin-bottom:.4em}
+.modal p{color:var(--ink-soft);font-size:.94rem}
+.modal textarea{
+  width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);padding:.7rem;font-family:inherit;font-size:.94rem;resize:vertical;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{order:-1}
+  .split{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem 1rem 1rem;gap:.15rem;display:none;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .8rem}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .stat{padding:.7rem .4rem}
+  .footer-grid{grid-template-columns:1fr}
+  .timeline{padding-left:1.6rem}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="#top" class="logo" aria-label="快乐家庭俱乐部首页">
+      <span class="logo-mark" aria-hidden="true">快</span>
+      <span>快乐家庭俱乐部</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="active">俱乐部简介</a></li>
+        <li><a href="#activities">亲子活动</a></li>
+        <li><a href="#growth">家庭成长</a></li>
+        <li><a href="#story">会员故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">2026 年度家庭社群 · 已服务 12,000+ 组家庭</span>
+        <h1>快乐家庭俱乐部：让每个周末都成为<em>亲子共同成长</em>的时光</h1>
+        <p class="hero-lead">快乐家庭俱乐部是一个专注亲子活动与家庭成长的社区。我们用可复制的活动方案、贴近生活的沟通课程和长期的会员陪伴，帮助父母和孩子在真实的相处中找到快乐。从城市公园的自然探索，到寒暑假的家庭研学，再到每晚十五分钟的阅读打卡，每一个环节都为家庭量身设计。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#activities">浏览亲子活动</a>
+          <a class="btn btn-ghost" href="#join">申请成为会员</a>
+        </div>
+        <div class="hero-stats" aria-label="俱乐部数据概览">
+          <div class="stat"><strong>12,000+</strong><span>活跃家庭会员</span></div>
+          <div class="stat"><strong>380</strong><span>场年度亲子活动</span></div>
+          <div class="stat"><strong>96%</strong><span>会员续费满意度</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=70" alt="快乐家庭俱乐部的家庭会员在户外草坪上共同参与亲子游戏" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于快乐家庭俱乐部</h2>
+        <p>快乐家庭俱乐部成立于 2019 年，由一群长期从事家庭教育和儿童社区活动策划的伙伴共同发起。我们相信，幸福的家庭不是天生的，而是被一次次认真的相处培养出来的。因此俱乐部把「活动」当作方法，把「家庭关系」当作目标，坚持用小规模、高频次、可回访的方式陪伴每一个家庭。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=600&q=60" alt="父母与孩子在快乐家庭俱乐部的家庭成长课堂上一起完成手工作品" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">理念</span>
+            <h3>以关系为核心的陪伴</h3>
+            <p>我们把每一次活动都看作家庭关系的练习场。活动不是目的，让父母学会倾听、让孩子敢于表达，才是快乐家庭俱乐部真正坚持的事情。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=600&q=60" alt="快乐家庭俱乐部组织的户外家庭研学活动中孩子们观察植物" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">方法</span>
+            <h3>小规模高频次的活动设计</h3>
+            <p>每场亲子活动控制在 12 组家庭以内，主持人会记住每个孩子的名字。高频次的周末活动让家庭形成稳定节奏，亲子关系在重复中慢慢变好。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=60" alt="家庭会员在快乐家庭俱乐部的季度分享会上交流育儿经验" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">社区</span>
+            <h3>可长期依靠的会员社群</h3>
+            <p>俱乐部按片区建立会员小组，每组配备一位家庭顾问。家长可以随时预约一对一沟通，孩子也能在稳定的朋友圈里收获同伴支持。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="activities">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>本周与本月亲子活动精选</h2>
+        <p>快乐家庭俱乐部每月发布 20 场以上亲子活动，覆盖自然探索、创意手作、城市研学、家庭运动与亲子阅读五大类。下方可按类型筛选或直接搜索，找到最适合你们家的那场活动。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="亲子活动筛选">
+        <div class="search-box">
+          <label for="searchInput" class="skip">搜索亲子活动</label>
+          <input id="searchInput" type="search" placeholder="搜索活动名称或关键词…" autocomplete="off">
+        </div>
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="nature">自然探索</button>
+        <button class="chip" data-filter="craft">创意手作</button>
+        <button class="chip" data-filter="study">城市研学</button>
+        <button class="chip" data-filter="read">亲子阅读</button>
+      </div>
+
+      <div class="grid grid-3" id="activityGrid">
+        <article class="card" data-cat="nature" data-name="城市公园自然探索营">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=60" alt="快乐家庭俱乐部的孩子们在公园树林里进行自然探索活动" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">自然探索</span>
+            <h3>城市公园自然探索营</h3>
+            <p>用三个小时带孩子认识身边的树、鸟与昆虫。家庭将获得一本自然观察手册，回家还能继续记录。</p>
+            <div class="card-meta">
+              <span>周六 9:30 · 12 组家庭</span>
+              <button class="link-btn like-btn" data-base="128" aria-pressed="false">👍 喜欢 <b>128</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="craft" data-name="亲子木工小课堂">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=600&q=60" alt="家长和孩子在亲子木工小课堂上一同制作木质小凳" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">创意手作</span>
+            <h3>亲子木工小课堂</h3>
+            <p>从画线到打磨，父子或母女合作完成一张属于自己的小矮凳。每件作品都可以带回家。</p>
+            <div class="card-meta">
+              <span>周日 14:00 · 8 组家庭</span>
+              <button class="link-btn like-btn" data-base="96" aria-pressed="false">👍 喜欢 <b>96</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-name="老街城市研学半日行">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=600&q=60" alt="快乐家庭俱乐部的家庭在老街进行城市研学，孩子在记录建筑细节" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">城市研学</span>
+            <h3>老街城市研学半日行</h3>
+            <p>带孩子读懂一座城市的过去。我们会走三条巷子，讲六个故事，做一份手绘地图。</p>
+            <div class="card-meta">
+              <span>周日 9:00 · 15 组家庭</span>
+              <button class="link-btn like-btn" data-base="142" aria-pressed="false">👍 喜欢 <b>142</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="read" data-name="家庭晚间阅读打卡计划">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=60" alt="快乐家庭俱乐部的家庭在晚间阅读打卡计划中亲子共读绘本" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">亲子阅读</span>
+            <h3>家庭晚间阅读打卡计划</h3>
+            <p>每晚 15 分钟，父母与孩子轮流朗读。完成 21 天打卡即可获得俱乐部的家庭阅读徽章。</p>
+            <div class="card-meta">
+              <span>每晚 20:00 · 线上参与</span>
+              <button class="link-btn like-btn" data-base="210" aria-pressed="false">👍 喜欢 <b>210</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="craft" data-name="会发光的家庭灯笼工坊">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=60" alt="快乐家庭俱乐部的手工工坊中家庭成员一起制作纸灯笼" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">创意手作</span>
+            <h3>会发光的家庭灯笼工坊</h3>
+            <p>用竹篾和宣纸做一盏属于全家人的灯。现场还会教孩子给灯笼画上自家的小图案。</p>
+            <div class="card-meta">
+              <span>周六 15:00 · 10 组家庭</span>
+              <button class="link-btn like-btn" data-base="74" aria-pressed="false">👍 喜欢 <b>74</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="nature" data-name="周末观鸟家庭小队">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=600&q=60" alt="家庭在湿地公园手持望远镜进行观鸟活动" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">自然探索</span>
+            <h3>周末观鸟家庭小队</h3>
+            <p>带上望远镜，去湿地公园认识候鸟。每次活动结束，孩子会拿到一张自己填写的观察卡。</p>
+            <div class="card-meta">
+              <span>周六 7:30 · 10 组家庭</span>
+              <button class="link-btn like-btn" data-base="88" aria-pressed="false">👍 喜欢 <b>88</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-name="儿童博物馆探索日">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=60" alt="家长与孩子在博物馆里一起观察展品并讨论" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">城市研学</span>
+            <h3>儿童博物馆探索日</h3>
+            <p>由导览老师带着家庭走出一条专属路线，把博物馆变成一间会讲话的大教室。</p>
+            <div class="card-meta">
+              <span>周日 10:00 · 12 组家庭</span>
+              <button class="link-btn like-btn" data-base="118" aria-pressed="false">👍 喜欢 <b>118</b></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="read" data-name="亲子绘本剧场">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=60" alt="孩子与家长在亲子绘本剧场中扮演绘本里的角色" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">亲子阅读</span>
+            <h3>亲子绘本剧场</h3>
+            <p>读完一本绘本，再由家长和孩子一起把它演出来。表演结束后，剧场会留下一张合影。</p>
+            <div class="card-meta">
+              <span>周六 16:00 · 9 组家庭</span>
+              <button class="link-btn like-btn" data-base="102" aria-pressed="false">👍 喜欢 <b>102</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">暂时没有找到符合条件的亲子活动，换一个关键词试试吧。</p>
+    </div>
+  </section>
+
+  <section class="section" id="growth">
+    <div class="wrap">
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=700&q=65" alt="快乐家庭俱乐部的家庭沟通课程中，父母在练习倾听孩子说话" loading="lazy">
+        </figure>
+        <div>
+          <h2>家庭成长课程体系</h2>
+          <p>快乐家庭俱乐部把家庭成长拆成可以练习的小步骤，而不是空泛的口号。每门课程都配有家庭作业、回访和顾问答疑，确保家长离开课堂后真的会用。</p>
+          <ul class="check-list">
+            <li><strong>家庭沟通基础课：</strong>用 4 节课学会「先听再说」，减少家庭中的无效争吵。</li>
+            <li><strong>情绪识别工作坊：</strong>帮助父母和孩子为情绪命名，把冲突变成理解的入口。</li>
+            <li><strong>家庭会议养成计划：</strong>每周一次家庭会议，让每个成员都拥有发言权与决定权。</li>
+            <li><strong>亲子共读指导课：</strong>不追求读得多，而是学会停下来讨论，让阅读成为家庭话题。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:clamp(2rem,1rem + 3vw,3.2rem)">
+        <article class="card">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=60" alt="快乐家庭俱乐部的家庭顾问与家长进行一对一沟通" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">会员服务</span>
+            <h3>家庭顾问一对一沟通</h3>
+            <p>每位会员每季度可预约两次 40 分钟的家庭顾问沟通。顾问会结合孩子年龄与家庭日常，给出具体的调整建议，并把约定记录在家庭成长档案里。</p>
+            <div class="card-meta">
+              <span>年度会员权益</span>
+              <button class="link-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=60" alt="家庭成员在快乐家庭俱乐部组织的周末野餐中一起准备餐食" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">会员服务</span>
+            <h3>家庭成长档案与学期回访</h3>
+            <p>俱乐部为每个会员家庭建立成长档案，记录参加过的活动、读过的书、做过的约定。每学期一次回访，帮助家庭回看变化，找到下一阶段的小目标。</p>
+            <div class="card-meta">
+              <span>每学期一次</span>
+              <button class="link-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>会员故事与近期动态</h2>
+        <p>快乐家庭俱乐部的很多改变，都发生在一些很小的时刻。下面是会员家庭的真实分享，以及俱乐部近期的活动安排与新闻。</p>
+      </div>
+      <div class="quote-grid">
+        <blockquote class="quote-card">
+          <p>“以前我们家周末各玩各的手机，现在孩子会主动问：这个周六俱乐部有什么活动？家庭会议也坚持了三个月，孩子第一次主动提出了他的想法。”</p>
+          <cite>—— 李女士，二年级孩子妈妈，入会 14 个月</cite>
+        </blockquote>
+        <blockquote class="quote-card">
+          <p>“自然探索营那天下着小雨，我本来想取消。结果孩子在树林里找到了两只蜗牛，回家写了整整一页观察日记。原来快乐家庭俱乐部的活动，不靠天气也能成。”</p>
+          <cite>—— 王先生，两个孩子的爸爸，入会 8 个月</cite>
+        </blockquote>
+        <blockquote class="quote-card">
+          <p>“家庭顾问和我聊了一次之后，我改掉了每天追问作业的习惯。两周后孩子自己开始主动说学校的事，我才发现问题不在孩子身上。”</p>
+          <cite>—— 陈女士，五年级孩子妈妈，入会 20 个月</cite>
+        </blockquote>
+      </div>
+
+      <div class="timeline" style="margin-top:clamp(2rem,1rem + 3vw,3rem)">
+        <article class="timeline-item">
+          <span>2026 年 12 月</span>
+          <h3>冬季家庭影展与手工夜市开放报名</h3>
+          <p>快乐家庭俱乐部将在 12 月的第三个周末举办冬季家庭影展，并把 12 组家庭在木工工坊做的灯笼布置成一条小型夜市。报名通道已在会员小程序开放。</p>
+        </article>
+        <article class="timeline-item">
+          <span>2026 年 11 月</span>
+          <h3>家庭沟通基础课第 12 期结课</h3>
+          <p>本期共有 36 组家庭完成课程，课后回访显示，超过八成家庭开始尝试每周一次的家庭会议。下一期课程将于 2027 年 1 月开班。</p>
+        </article>
+        <article class="timeline-item">
+          <span>2026 年 10 月</span>
+          <h3>新增三个片区会员小组</h3>
+          <p>随着会员数量增长，俱乐部在东、南、西三个片区各新增一个会员小组，并配备专职家庭顾问，方便家庭就近参加线下活动。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于快乐家庭俱乐部的常见问题</h2>
+        <p>第一次了解俱乐部的家庭，常常会问这些问题。点击问题即可展开查看回答。</p>
+      </div>
+
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">孩子多大年龄可以加入快乐家庭俱乐部？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>俱乐部主要面向 3 至 14 岁孩子的家庭。不同活动会标注适合的年龄段，家长在报名时可以看到具体说明。低龄家庭更推荐创意手作与亲子阅读类活动，学龄期家庭则可以更多参与城市研学与自然探索。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">会员费包含哪些权益？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>年度会员包含每月两场免费亲子活动名额、家庭成长课程优先报名权、每季度两次家庭顾问一对一沟通、家庭成长档案记录与学期回访。部分大型研学活动会以会员优惠价开放。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果临时无法参加活动怎么办？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>活动开始前 24 小时可以在会员小程序中取消并返还名额。由于每场活动限制家庭数量，未提前取消而缺席的家庭会占用其他家庭的参与机会，因此建议尽早告知家庭顾问。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">快乐家庭俱乐部有哪些线下活动地点？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>俱乐部目前在本市设有三个活动中心，日常手作与阅读类活动多在活动中心进行；自然探索与城市研学则依托公园、湿地与老街等公共空间开展，具体地点会在每场活动页面标注。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">家长在教育上的疑问可以找谁聊？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>会员家庭可以直接联系所在片区的家庭顾问预约沟通。顾问会结合家庭的日常节奏和孩子的特点给出建议，必要时也会推荐俱乐部内部的课程或工作坊，帮助家庭找到下一步的行动方向。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>加入快乐家庭俱乐部</h2>
+          <p>留下你的联系方式，家庭顾问会在两个工作日内与你联系，介绍会员权益与最近的活动安排。也欢迎先报名一场体验活动，亲身感受俱乐部的节奏。</p>
+          <div class="hero-actions" style="margin-top:0">
+            <button class="btn btn-primary" id="copyLinkBtn">复制本页链接分享给家人</button>
+            <button class="btn btn-ghost" id="reportBtn">我要反馈或建议</button>
+          </div>
+        </div>
+        <form class="cta-form" id="joinForm" novalidate>
+          <label for="parentName" class="skip">家长称呼</label>
+          <input id="parentName" type="text" placeholder="家长称呼，例如 李女士" required>
+          <label for="contact" class="skip">联系方式</label>
+          <input id="contact" type="text" placeholder="手机号或微信号" required>
+          <label for="kidInfo" class="skip">孩子情况</label>
+          <input id="kidInfo" type="text" placeholder="孩子年龄，例如 6 岁和 9 岁">
+          <button class="btn btn-primary" type="submit">提交加入申请</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>快乐家庭俱乐部</h4>
+        <p>专注亲子活动与家庭成长的会员社区，用一次次认真的相处，陪伴家庭收获快乐与改变。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">俱乐部简介</a></li>
+          <li><a href="#activities">亲子活动</a></li>
+          <li><a href="#growth">家庭成长</a></li>
+          <li><a href="#story">会员故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务内容</h4>
+        <ul>
+          <li><a href="#activities">周末亲子活动</a></li>
+          <li><a href="#growth">家庭沟通课程</a></li>
+          <li><a href="#growth">家庭顾问沟通</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系俱乐部</h4>
+        <ul>
+          <li><a href="#join">申请成为会员</a></li>
+          <li><a href="#join">预约体验活动</a></li>
+          <li><a href="#join">反馈与建议</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 快乐家庭俱乐部 · 亲子活动与家庭成长社区</span>
+      <span>内容更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">反馈与建议</h3>
+    <p>欢迎告诉快乐家庭俱乐部你的想法。我们会认真阅读每一条反馈，并在会员公告中回应高频问题。</p>
+    <label for="feedbackText" class="skip">反馈内容</label>
+    <textarea id="feedbackText" placeholder="写下你的反馈或建议…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="modalSubmit" type="button">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"快乐家庭俱乐部",
+  "alternateName":"快乐家庭俱乐部亲子活动社区",
+  "description":"快乐家庭俱乐部是面向家庭的亲子活动与成长社区，提供亲子活动策划、家庭沟通课程、城市研学与家庭阅读计划。",
+  "url":"https://www.kuailejiatingclub.example/",
+  "foundingDate":"2019",
+  "areaServed":"中国",
+  "knowsAbout":["亲子活动","家庭成长","周末亲子游","家庭教育","亲子阅读"],
+  "slogan":"让每个周末都成为亲子共同成长的时光"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"快乐家庭俱乐部",
+  "url":"https://www.kuailejiatingclub.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.kuailejiatingclub.example/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+      document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  /* ---------- 活动筛选与搜索 ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#activityGrid .card');
+  var searchInput = document.getElementById('searchInput');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var keyword = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var name = card.dataset.name.toLowerCase();
+      var kwOk = keyword === '' || name.indexOf(keyword) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞状态切换 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('b');
+      var num = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? num + 1 : num - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.innerHTML = (liked ? '❤️ 已喜欢 ' : '👍 喜欢 ') + '<b>' + numEl.textContent + '</b>';
+    });
+  });
+
+  /* ---------- 收藏状态切换 ---------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已收藏这项会员服务' : '已取消收藏');
+    });
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      a.style.maxHeight = isOpen ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* ---------- 加入表单 ---------- */
+  var joinForm = document.getElementById('joinForm');
+  var formMsg = document.getElementById('formMsg');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('parentName').value.trim();
+    var contact = document.getElementById('contact').value.trim();
+    if(!name || !contact){
+      formMsg.textContent = '请填写家长称呼与联系方式，方便家庭顾问与你联系。';
+      return;
+    }
+    formMsg.textContent = '提交成功！快乐家庭俱乐部的家庭顾问会在两个工作日内与你联系。';
+    showToast('加入申请已提交');
+    joinForm.reset();
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快去分享给家人吧');
+      }, function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制'); }catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 反馈弹窗 ---------- */
+  var backdrop = document.getElementById('modalBackdrop');
+  var reportBtn = document.getElementById('reportBtn');
+  var modalCancel = document.getElementById('modalCancel');
+  var modalSubmit = document.getElementById('modalSubmit');
+  var feedbackText = document.getElementById('feedbackText');
+
+  reportBtn.addEventListener('click', function(){
+    backdrop.classList.add('show');
+    feedbackText.focus();
+  });
+  modalCancel.addEventListener('click', function(){
+    backdrop.classList.remove('show');
+  });
+  backdrop.addEventListener('click', function(e){
+    if(e.target === backdrop) backdrop.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') backdrop.classList.remove('show');
+  });
+  modalSubmit.addEventListener('click', function(){
+    var text = feedbackText.value.trim();
+    if(!text){
+      showToast('请先写下你的反馈内容');
+      return;
+    }
+    feedbackText.value = '';
+    backdrop.classList.remove('show');
+    showToast('反馈已收到，感谢你的建议');
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 初始筛选状态 */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
